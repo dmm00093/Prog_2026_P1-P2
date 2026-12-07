@@ -86,32 +86,9 @@ class Dispositivo(ABC):
         self.__estado = False
 
     @abstractmethod
-    def aumentarIntensidad(self, incremento = 0): # igual, requerida por uml
-
-        if incremento == 0:
-            pass
-        if incremento < 0:
-            raise ValueError("El incremento no puede ser negativo.")
-        else:
-            intensidadFinal = self.__nivelIntensidad + incremento
-
-            if intensidadFinal > self.__maxIntensidad:
-                raise ValueError("La intensidad no puede ser mayor que el umbral máximo.")
-
-            self.__nivelIntensidad = intensidadFinal
-
+    def aumentarIntensidad(self, incremento = 10):
+        pass # el metodo abstracto simplemente pasa, arreglado
 
     @abstractmethod
-    def disminuirIntensidad(self, decremento= 0): # igual, uml
-
-        if decremento == 0:
-            pass
-        if decremento < 0:
-            raise ValueError("El decremento no puede ser negativo.")
-        else:
-            intensidadFinal = self.__nivelIntensidad - decremento
-
-            if intensidadFinal < self.__minIntensidad:
-                raise ValueError("La intensidad no puede ser menor que el umbral mínimo.")
-
-            self.__nivelIntensidad = intensidadFinal
+    def disminuirIntensidad(self, decremento= 10):
+        pass

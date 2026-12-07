@@ -38,15 +38,30 @@ class AC(Dispositivo):
 
     # herencia de dispositivo en sus metodos abstractos #
 
-    def aumentarIntensidad(self, incremento = 0):
-        if incremento == 0:
-            incremento = 10
-        super().aumentarIntensidad(incremento)
+    def aumentarIntensidad(self, incremento = 10):
 
-    def disminuirIntensidad(self, decremento = 0):
-        if decremento == 0:
-            decremento = 10
-        super().disminuirIntensidad(decremento)
+        if incremento < 0:
+            raise ValueError("El incremento no puede ser negativo.")
+        else:
+            intensidadFinal = self.get_nivelIntensidad() + incremento
+            # usamos get nivel intensidad que hereda de dispositivo, ac y bombilla no tienen atributo intensidad
+            # uso los metodos de dispositivo
+            if intensidadFinal > self.get_maxIntensidad():
+                raise ValueError("La intensidad no puede ser mayor que el umbral máximo.")
+
+            self.set_nivelIntensidad(intensidadFinal)
+
+    def disminuirIntensidad(self, decremento = 10):
+
+        if decremento < 0:
+            raise ValueError("El decremento no puede ser negativo.")
+        else:
+            intensidadFinal = self.get_nivelIntensidad() - decremento
+
+            if intensidadFinal < self.get_minIntensidad():
+                raise ValueError("La intensidad no puede ser menor que el umbral mínimo.")
+
+            self.set_nivelIntensidad(intensidadFinal)
 
     # metodos get y set #
 
