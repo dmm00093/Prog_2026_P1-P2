@@ -32,7 +32,7 @@ class Bombilla(Dispositivo):
 
     # herencia de dispositivo en sus metodos abstractos #
 
-    def aumentarIntensidad(self, incremento = 0):
+    def aumentarIntensidad(self, incremento = 10):
 
         if incremento < 0:
             raise ValueError("El incremento no puede ser negativo.")
@@ -45,7 +45,7 @@ class Bombilla(Dispositivo):
 
             self.set_nivelIntensidad(intensidadFinal)
 
-    def disminuirIntensidad(self, decremento = 0):
+    def disminuirIntensidad(self, decremento = 10):
 
         if decremento < 0:
             raise ValueError("El decremento no puede ser negativo.")
