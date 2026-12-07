@@ -1,4 +1,5 @@
 import pickle
+from libs.hogarDisps import Hogar
 
 class fichManager:
 
