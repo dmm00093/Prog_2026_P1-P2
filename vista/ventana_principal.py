@@ -15,6 +15,10 @@ class VentanaPrincipal(QMainWindow, Ui_VentanaPrincipal):
     def mostrar_info_habs(self, texto):
         self.textEdit_TextoInfHabs.setPlainText(texto)
 
+    def mostrar_lista_habitaciones(self, nombres):
+        self.listHabitaciones.clear() # limpiamos lista
+        self.listHabitaciones.addItems(nombres)
+
     def mostrar_error(self, error):
         QMessageBox.critical(self, "Error", error)
 
