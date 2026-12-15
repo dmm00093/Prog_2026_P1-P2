@@ -145,7 +145,6 @@ class Hogar:
             texto += f"[*]"
             texto += disp.consultar_params_texto_sinANSI()
             texto += f"\n"
-            texto += f"------------------------------------\n"
 
         return texto
 
