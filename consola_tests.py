@@ -241,6 +241,9 @@ except Exception as error:
           f"\nAl intentarlo, saltará error:\n"
           f"{Color.ROJO.value}{Color.NEGRITA.value}{error}{Color.RESET.value}")
 
+#tests qt
+print(hogarNuevo.get_nombres_habitaciones())
+print(hogarNuevo.mostrar_texto_habitacion_unica_sinANSI("Salón"))
 
 
 
