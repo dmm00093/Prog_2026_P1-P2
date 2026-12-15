@@ -7,6 +7,8 @@ class VentanaPrincipal(QMainWindow, Ui_VentanaPrincipal):
         super().__init__()
         self.setupUi(self)
 
+    # Metodos de vista que modifican la ventana #
+
     def get_nombre_fichero(self):
         return self.lineEdit_TextoNomFich.text()
 

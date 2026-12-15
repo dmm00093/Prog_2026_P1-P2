@@ -14,10 +14,10 @@ class ControladorPrincipal:
         self.__vista.close()
 
     def cargar_fichero(self):
-        nomFich = self.__vista.get_nombre_fichero()
+        nomFich = self.__vista.get_nombre_fichero() # obtencion nombre fichero escrito por usuario
         try:
             self.__modelo = fichManager.cargar_datos_v2(nomFich)
             texto = self.__modelo.mostrar_hogar_texto_sinANSI()
-            self.__vista.mostrar_info_habs(texto)
+            self.__vista.mostrar_info_habs(texto) # mostramos texto
         except Exception as error:
-            self.__vista.mostrar_error(str(error))
+            self.__vista.mostrar_error(str(error)) # error (ventana error de windows)
