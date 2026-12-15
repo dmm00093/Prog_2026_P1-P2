@@ -14,10 +14,10 @@ class ControladorPrincipal:
         self.__vista.close()
 
     def cargar_fichero(self):
-        nomFich = self.__vista.lineEdit_TextoNomFich.text()
+        nomFich = self.__vista.get_nombre_fichero()
         try:
             self.__modelo = fichManager.cargar_datos_v2(nomFich)
             texto = self.__modelo.mostrar_hogar_texto_sinANSI()
-            self.__vista.textEdit_TextoInfHabs.setPlainText(texto)
+            self.__vista.mostrar_info_habs(texto)
         except Exception as error:
-            print(type(error).__name__, error)
+            self.__vista.mostrar_error(str(error))
