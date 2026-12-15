@@ -94,7 +94,6 @@ class Hogar:
 
         return texto
 
-
     def mostrar_hogar_texto_sinANSI(self):
 
         texto = "\nMostrando habitaciones y dispositivos:\n"
@@ -115,9 +114,45 @@ class Hogar:
 
         return texto
 
+    def get_nombres_habitaciones(self):
+
+        nombres = list()
+
+        for hab in self.__habitaciones.keys():
+            nombres.append(hab)
+
+        return nombres
+
+    def mostrar_texto_habitacion_unica_sinANSI(self, nombre_habitacion):
+
+        texto = ""
+
+        if nombre_habitacion in self.__habitaciones:
+            pass
+        else:
+            raise Exception("Error: No existe la habitación")
+
+        habitacion = self.__habitaciones[nombre_habitacion]
+
+        texto += f"Habitación {nombre_habitacion}:\n"
+
+        lista_disps = habitacion.get_dispositivos()
+
+        if len(lista_disps) == 0:
+            texto += f"[*] Habitación vacía\n"
+
+        for disp in lista_disps:
+            texto += f"[*]"
+            texto += disp.consultar_params_texto_sinANSI()
+            texto += f"\n"
+            texto += f"------------------------------------\n"
+
+        return texto
+
     def guardar_log_habitacion(self, nombre_hab, nomFich):
         ''' Guarda el log de la habitación especificada '''
         if nombre_hab in self.__habitaciones:
             self.__habitaciones[nombre_hab].guardaLog(nomFich)
         else:
             raise Exception("Error: No existe la habitación")
+
