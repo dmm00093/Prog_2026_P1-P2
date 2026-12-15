@@ -1,4 +1,4 @@
-# Form implementation generated from reading ui file 'vista/ventana_principal_basica.ui'
+# Form implementation generated from reading ui file 'ventana_principal_basica.ui'
 #
 # Created by: PyQt6 UI code generator 6.12.1
 #
@@ -12,7 +12,7 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_VentanaPrincipal(object):
     def setupUi(self, VentanaPrincipal):
         VentanaPrincipal.setObjectName("VentanaPrincipal")
-        VentanaPrincipal.resize(800, 600)
+        VentanaPrincipal.resize(853, 934)
         self.centralwidget = QtWidgets.QWidget(parent=VentanaPrincipal)
         self.centralwidget.setObjectName("centralwidget")
         self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
@@ -42,13 +42,21 @@ class Ui_VentanaPrincipal(object):
         self.horizontalLayout_3.setStretch(0, 2)
         self.horizontalLayout_3.setStretch(2, 2)
         self.verticalLayout.addLayout(self.horizontalLayout_3)
+        self.horizontalLayout_5 = QtWidgets.QHBoxLayout()
+        self.horizontalLayout_5.setObjectName("horizontalLayout_5")
+        self.listHabitaciones = QtWidgets.QListWidget(parent=self.centralwidget)
+        self.listHabitaciones.setObjectName("listHabitaciones")
+        self.horizontalLayout_5.addWidget(self.listHabitaciones)
         self.textEdit_TextoInfHabs = QtWidgets.QTextEdit(parent=self.centralwidget)
         self.textEdit_TextoInfHabs.setReadOnly(True)
         self.textEdit_TextoInfHabs.setObjectName("textEdit_TextoInfHabs")
-        self.verticalLayout.addWidget(self.textEdit_TextoInfHabs)
+        self.horizontalLayout_5.addWidget(self.textEdit_TextoInfHabs)
+        self.horizontalLayout_5.setStretch(0, 1)
+        self.horizontalLayout_5.setStretch(1, 2)
+        self.verticalLayout.addLayout(self.horizontalLayout_5)
         VentanaPrincipal.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=VentanaPrincipal)
-        self.menubar.setGeometry(QtCore.QRect(0, 0, 800, 33))
+        self.menubar.setGeometry(QtCore.QRect(0, 0, 853, 33))
         self.menubar.setObjectName("menubar")
         VentanaPrincipal.setMenuBar(self.menubar)
         self.statusbar = QtWidgets.QStatusBar(parent=VentanaPrincipal)
