@@ -32,7 +32,6 @@ class Hogar:
         else:
             raise Exception("No existe la habitación")
 
-
     def quitar_dispositivo (self, nombre_hab, dispositivo):
 
         if nombre_hab in self.__habitaciones:
@@ -114,7 +113,7 @@ class Hogar:
 
         return texto
 
-    def get_nombres_habitaciones(self):
+    def get_nombres_habitaciones(self): # obtenemos las habitaciones, a secas
 
         nombres = list()
 
@@ -123,7 +122,7 @@ class Hogar:
 
         return nombres
 
-    def mostrar_texto_habitacion_unica_sinANSI(self, nombre_habitacion):
+    def mostrar_texto_habitacion_unica_sinANSI(self, nombre_habitacion): # obtenemos UNA habitacion
 
         texto = ""
 
@@ -148,6 +147,22 @@ class Hogar:
 
         return texto
 
+    def get_nombres_dispositivos(self, nombre_hab):
+
+        nombres = list()
+
+        if nombre_hab in self.__habitaciones:
+            pass
+        else:
+            raise Exception("Error: No existe la habitación")
+
+        hab = self.__habitaciones[nombre_hab]
+
+        for disp in hab.get_dispositivos():
+            nombres.append(disp.get_nombre())
+
+        return nombres
+
     def guardar_log_habitacion(self, nombre_hab, nomFich):
         ''' Guarda el log de la habitación especificada '''
         if nombre_hab in self.__habitaciones:
@@ -155,3 +170,19 @@ class Hogar:
         else:
             raise Exception("Error: No existe la habitación")
 
+    # FUNCIONES PARA QT #
+
+    def get_dispositivo(self, nombre_hab, nombre_disp):
+
+        if nombre_hab in self.__habitaciones:
+            pass
+        else:
+            raise Exception("Error: No existe la habitación")
+
+        habitacion = self.__habitaciones[nombre_hab]
+        dispositivo = habitacion.get_dispositivo(nombre_disp)
+
+        if dispositivo == -1:
+            raise Exception("Error: no existe el dispositivo")
+        else:
+            return dispositivo
