@@ -142,7 +142,7 @@ class Hogar:
             texto += f"[*] Habitación vacía\n"
 
         for disp in lista_disps:
-            texto += f"[*]"
+            texto += f"[*] "
             texto += disp.consultar_params_texto_sinANSI()
             texto += f"\n"
 
