@@ -3,16 +3,16 @@ from libs.ficheros_lib import fichManager
 class ControladorPrincipal:
 
     def __init__(self, modelo, vista):
-        self.__modelo = modelo
-        self.__vista = vista
+        self.__modelo = modelo # librerias
+        self.__vista = vista # vista
 
         # salir de la ventana
-        self.__vista.pushButton_Salir.clicked.connect(self.salir)
-        self.__vista.pushButton_CargarFich.clicked.connect(self.cargar_fichero)
+        self.__vista.pushButton_Salir.clicked.connect(self.salir) # boton salir
+        self.__vista.pushButton_CargarFich.clicked.connect(self.cargar_fichero) # boton cargar fichero
         # lista
-        self.__vista.listHabitaciones.currentTextChanged.connect(self.mostrar_habitacion)
+        self.__vista.listHabitaciones.currentTextChanged.connect(self.mostrar_habitacion) # cualquier boton de la lista
 
-    def salir(self):
+    def salir(self): # salir
         self.__vista.close()
 
     def cargar_fichero(self):
@@ -32,4 +32,4 @@ class ControladorPrincipal:
         if nombre_hab == "": # volvemos al clear
             return
         texto = self.__modelo.mostrar_texto_habitacion_unica_sinANSI(nombre_hab) # obtenemos info hab
-        self.__vista.mostrar_info_habs(texto) # display hab
+        self.__vista.mostrar_info_habs(texto) # display hab en cuadro texto
