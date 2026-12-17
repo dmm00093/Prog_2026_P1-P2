@@ -126,6 +126,8 @@ class ControladorPrincipal:
         if nombre_disp == "":
             self.__vista.mostrar_error("Error: debes escribir un nombre válido")
             return
+        if nombre_disp in self.__modelo.get_nombres_dispositivos(nombre_hab): # puede haber un duplicado
+            raise Exception("Error: ya existe un dispositivo con ese nombre en esta habitación")
         desc_disp = self.__vista.pedir_texto_dispositivo("Introduzca el dato", "¿Descripción del dispositivo?")
         try:
             if tipo_disp == "Bombilla":
@@ -167,11 +169,10 @@ class ControladorPrincipal:
     def add_habitacion(self):
         nombre_hab = self.__vista.pedir_nombre_habitacion()
         if nombre_hab == "":
-            self.__vista.mostrar_error("Error: debes seleccionar un dispositivo")
             return
         try:
-            self.__vista.activar_guardar() # para poder crear ficheros sin cargar nada
             self.__modelo.crear_habitacion(nombre_hab)
+            self.__vista.activar_guardar() # para poder crear ficheros sin cargar nada
             # Refrescamos texto habitaciones
             texto_habs = self.__modelo.mostrar_texto_habitacion_unica_sinANSI(nombre_hab)  # obtenemos info hab
             self.__vista.mostrar_info_habs(texto_habs)  # display hab en cuadro texto

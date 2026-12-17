@@ -104,6 +104,7 @@ class Ui_VentanaPrincipal(object):
         self.pushButton_Quitar.setObjectName("pushButton_Quitar")
         self.gridLayout.addWidget(self.pushButton_Quitar, 2, 2, 1, 1)
         self.pushButton_AniadirDisp = QtWidgets.QPushButton(parent=self.groupBox)
+        self.pushButton_AniadirDisp.setEnabled(False)
         self.pushButton_AniadirDisp.setObjectName("pushButton_AniadirDisp")
         self.gridLayout.addWidget(self.pushButton_AniadirDisp, 2, 1, 1, 1)
         self.pushButton_Apagar = QtWidgets.QPushButton(parent=self.groupBox)

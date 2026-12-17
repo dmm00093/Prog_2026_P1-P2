@@ -24,6 +24,7 @@ class VentanaPrincipal(QMainWindow, Ui_VentanaPrincipal):
         self.pushButton_CambiarIntensidad.setEnabled(estado)
         self.pushButton_MoverA.setEnabled(estado)
         self.pushButton_Quitar.setEnabled(estado)
+        self.pushButton_AniadirDisp.setEnabled(estado)
 
     def activar_botones_habitaciones(self, estado):
         self.pushButton_quitarHabi.setEnabled(estado)
