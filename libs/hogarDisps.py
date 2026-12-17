@@ -24,6 +24,14 @@ class Hogar:
         else:
             raise Exception("Ya existe la habitación") # ERR = 1, no existe la habitacion
 
+    def quitar_habitacion (self, nombre_hab):
+
+        if nombre_hab in self.__habitaciones.keys():
+            del self.__habitaciones[nombre_hab] # al parecer asi se borran entradas en un diccionario (google)
+
+        else:
+            raise Exception("No existe la habitación")
+
     def add_dispositivo (self, nombre_hab, dispositivo):
 
         if nombre_hab in self.__habitaciones:
