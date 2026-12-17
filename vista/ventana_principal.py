@@ -18,6 +18,16 @@ class VentanaPrincipal(QMainWindow, Ui_VentanaPrincipal):
     def mostrar_mensaje(self, mensaje):
         QMessageBox.information(self, "Mensaje", mensaje)
 
+    def activar_botones_dispositivos(self, estado):
+        self.pushButton_Encender.setEnabled(estado)
+        self.pushButton_Apagar.setEnabled(estado)
+        self.pushButton_CambiarIntensidad.setEnabled(estado)
+        self.pushButton_MoverA.setEnabled(estado)
+        self.pushButton_Quitar.setEnabled(estado)
+
+    def activar_botones_habitaciones(self, estado):
+        self.pushButton_quitarHabi.setEnabled(estado)
+
     # Metodos de vista PARA las dos cajas de texto superiores #
 
     def get_nombre_fichero(self):
@@ -34,16 +44,51 @@ class VentanaPrincipal(QMainWindow, Ui_VentanaPrincipal):
 
     def mostrar_lista_dispositivos(self, dispositivos):
         self.listDispositivos.clear()
-        self.listDispositivos.addItems(dispositivos)
+        self.listDispositivos.addItems(dispositivos) # widget
 
     def get_dispositivo_seleccionado(self):
-        disp = self.listDispositivos.currentItem()
+        disp = self.listDispositivos.currentItem() # widget
         if disp is None:
             return ""
         return disp.text()
 
+    def cambiar_intensidad(self, int_actual, int_max, int_min):
+        int_nueva, ok = QInputDialog.getInt(self,
+                                            f"Cambio de intensidad (max={int_max}, min={int_min}",
+                                            "Nueva intensidad:",
+                                            int_actual, int_min, int_max, 1)
+        # int_actual : valor actual
+        # int_min : --
+        # int_max : --
+        # 1 : cantidad que sube o baja la flechita
+
+        if ok == False:
+            return int_actual # ponemos al valor actual
+        else:
+            return int_nueva
+
+    def pedir_tipo_dispositivo(self):
+        # getItem simple para obtener el tipo
+        dispositivo, ok = QInputDialog.getItem(self, "Añadir dispositivo",
+                                           "Tipo:", ["Bombilla", "Aire acondicionado"],
+                                           0, False)
+        if ok == False:
+            return ""
+        else:
+            return dispositivo
+
+    def pedir_texto_dispositivo(self, titulo, etiqueta):
+        '''     user escribe texto
+                titulo: título de la ventanita. etiqueta: lo que se pregunta (p. ej. "Nombre:").
+                Devuelve el texto escrito (sin espacios en los extremos), o "" si cancela.
+        '''
+        texto, ok = QInputDialog.getText(self, titulo, etiqueta)
+        if ok == False:
+            return ""
+        return texto.strip() # limpiamos el texto
+
     def get_habitacion_seleccionada(self):
-        hab = self.listHabitaciones.currentItem()
+        hab = self.listHabitaciones.currentItem() # toca el widget. no lo coge del modelo. para aclararme.
         if hab is None:
             return ""
         return hab.text()
@@ -65,6 +110,26 @@ class VentanaPrincipal(QMainWindow, Ui_VentanaPrincipal):
             return ""
         else:
             return destino
+
+    def pedir_nombre_habitacion(self):
+        # Pedimos nombre habitacion con QInputDialog.getText
+        habitacion, ok = QInputDialog.getText(self, "Añadir habitación", "Nombre de la habitación:")
+        habitacion = habitacion.strip() # quitamos espacios y esas cosas
+
+        if ok == False:
+            return ""
+        else:
+            return habitacion
+
+    def pedir_confirmacion(self, nombre_hab):
+        # Pedimos si el usuario quiere seguir o no con qMessageBox.question
+        respuesta = QMessageBox.question(self, "Eliminar habitación",
+                                         f"¿Eliminar {nombre_hab} y todos sus dispositivos?")
+
+        if respuesta == QMessageBox.StandardButton.Yes:
+            return True
+        else:
+            return False
 
 
 

@@ -99,15 +99,41 @@
      </layout>
     </item>
     <item>
-     <layout class="QHBoxLayout" name="horizontalLayout_5" stretch="1,2">
+     <layout class="QHBoxLayout" name="horizontalLayout_5" stretch="0,2">
       <item>
-       <widget class="QListWidget" name="listHabitaciones">
-        <property name="font">
-         <font>
-          <pointsize>16</pointsize>
-          <bold>true</bold>
-         </font>
+       <widget class="QGroupBox" name="groupBox_2">
+        <property name="title">
+         <string>Visualizador y gestor de habitaciones</string>
         </property>
+        <layout class="QVBoxLayout" name="verticalLayout_2">
+         <item>
+          <widget class="QListWidget" name="listHabitaciones">
+           <property name="font">
+            <font>
+             <pointsize>16</pointsize>
+             <bold>true</bold>
+            </font>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pushButton_addHabi">
+           <property name="text">
+            <string>Añadir habitación</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pushButton_quitarHabi">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Eliminar habitación</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
        </widget>
       </item>
       <item>
@@ -131,7 +157,7 @@
     <item>
      <widget class="QGroupBox" name="groupBox">
       <property name="title">
-       <string>Dispositivos</string>
+       <string>Gestor de Dispositivos</string>
       </property>
       <layout class="QHBoxLayout" name="horizontalLayout_2">
        <item>
@@ -148,36 +174,58 @@
         <layout class="QGridLayout" name="gridLayout">
          <item row="0" column="0">
           <widget class="QPushButton" name="pushButton_Encender">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
            <property name="text">
             <string>Encender</string>
            </property>
           </widget>
          </item>
-         <item row="0" column="3">
+         <item row="2" column="0">
+          <widget class="QPushButton" name="pushButton_MoverA">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Mover a...</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
           <widget class="QPushButton" name="pushButton_Quitar">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
            <property name="text">
             <string>Quitar</string>
            </property>
           </widget>
          </item>
+         <item row="2" column="1">
+          <widget class="QPushButton" name="pushButton_AniadirDisp">
+           <property name="text">
+            <string>Añadir</string>
+           </property>
+          </widget>
+         </item>
          <item row="0" column="1">
           <widget class="QPushButton" name="pushButton_Apagar">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
            <property name="text">
             <string>Apagar</string>
            </property>
           </widget>
          </item>
          <item row="0" column="2">
-          <widget class="QPushButton" name="pushButton_MoverA">
-           <property name="text">
-            <string>Mover a...</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="1" colspan="2">
           <widget class="QPushButton" name="pushButton_CambiarIntensidad">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
            <property name="text">
-            <string>Cambiar intensidad</string>
+            <string>Cambiar int.</string>
            </property>
           </widget>
          </item>
