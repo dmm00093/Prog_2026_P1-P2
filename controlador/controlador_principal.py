@@ -179,7 +179,6 @@ class ControladorPrincipal:
             # Refrescamos texto lista habitaciones
             habitaciones = self.__modelo.get_nombres_habitaciones()  # lista nombres
             self.__vista.mostrar_lista_habitaciones(habitaciones)  # mostramos lista
-
         except Exception as error:
             self.__vista.mostrar_error(str(error))
 
